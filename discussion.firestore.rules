@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed(){return request.auth != null;}
+  function room(id){return get(/databases/$(database)/documents/discussionRooms/$(id)).data;}
+  function owner(id){return signed() && room(id).owner == request.auth.uid;}
+  function writer(id){return signed() && room(id).writer == request.auth.uid;}
+  function reader(id){return signed() && request.auth.uid in room(id).readers;}
+  match /discussionRooms/{id} {
+   allow create: if signed() && request.resource.data.owner == request.auth.uid && request.resource.data.keys().hasOnly(['owner','writer','readers','topic']);
+   allow get: if signed() && (resource.data.owner == request.auth.uid || resource.data.writer == request.auth.uid || request.auth.uid in resource.data.readers);
+   allow update: if owner(id) && request.resource.data.owner == resource.data.owner && request.resource.data.keys().hasOnly(['owner','writer','readers','topic']);
+   match /private/{doc} {
+    allow read, write: if owner(id) || writer(id);
+   }
+   match /published/{doc} {
+    allow read: if owner(id) || writer(id) || reader(id);
+    allow write: if owner(id);
+   }
+   match /receipts/{uid} {
+    allow read: if owner(id) || (signed() && request.auth.uid == uid && reader(id));
+    allow create, update: if signed() && request.auth.uid == uid && reader(id) && request.resource.data.keys().hasOnly(['revision','at']) && request.resource.data.revision == get(/databases/$(database)/documents/discussionRooms/$(id)/published/minutes).data.revision && request.resource.data.at == request.time;
+   }
+  }
+ }
+}

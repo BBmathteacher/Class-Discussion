@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "app": "Class Discussion",
+  "repository": "BBmathteacher/Class-Discussion",
+  "version": "0.6",
+  "stage": "開発中",
+  "publicUrl": "https://bbmathteacher.github.io/Class-Discussion/",
+  "updatedAt": "2026-12-09T14:30:00+09:00",
+  "features": [
+    {
+      "id": "minutes-local",
+      "title": "議題設定・議論の記録・議事録の作成と完成版の閲覧（端末内保存）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "index.html（2026-12-02 v0.1〜）。GitHub Pages「pages build and deployment」成功（run 46907400852, 2026-12-02, 27f436b）"
+    },
+    {
+      "id": "rooms-local",
+      "title": "議論ルームと既読（端末内）",
+      "implemented": true,
+      "verified": false,
+      "released": true,
+      "evidence": "2026-12-02 v0.2。GitHub Pages「pages build and deployment」成功（run 46907400852, 2026-12-02, 27f436b）"
+    },
+    {
+      "id": "cloud-rooms",
+      "title": "クラウドの議論ルーム（認証メンバー・競合確認）",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "evidence": "cloud.html。Firebase 設定が「…」のままで、どのプロジェクトにも接続されていない"
+    },
+    {
+      "id": "rules",
+      "title": "議論ルーム用 Firestore ルール",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "evidence": "discussion.firestore.rules（本番反映なし：接続先プロジェクト未設定）"
+    },
+    {
+      "id": "ai-minutes",
+      "title": "AI による議事録の生成・推敲（Cloud Functions 経由）",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "evidence": "functions/index.js。Cloud Functions の配置には有料プラン（従量課金）と API キーの登録が必要で、未配置。費用は管理者の承認事項"
+    },
+    {
+      "id": "read-receipts",
+      "title": "既読名簿と公開議事録の印刷",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "evidence": "v0.5（cloud.html 側）。接続先未設定"
+    },
+    {
+      "id": "email-login",
+      "title": "メールアドレスでのログイン・ログアウト",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "evidence": "v0.6（cloud.html 側）。接続先未設定"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "project",
+      "title": "Firebase プロジェクトの用意（無料枠で可能な範囲）と接続先の設定",
+      "status": "未着手",
+      "priority": "高"
+    },
+    {
+      "id": "ai-cost",
+      "title": "AI 議事録機能の費用見積と承認（Cloud Functions・外部 API は有料）",
+      "status": "未着手",
+      "priority": "中"
+    },
+    {
+      "id": "tests",
+      "title": "ルールのエミュレータテスト",
+      "status": "未着手",
+      "priority": "中"
+    }
+  ],
+  "bugs": [],
+  "tests": {
+    "lastRunAt": null,
+    "passed": null,
+    "failed": null,
+    "skipped": null,
+    "source": "リポジトリに自動テストなし"
+  },
+  "deploy": {
+    "status": "success",
+    "at": "2026-12-02T14:51:45Z",
+    "url": "https://bbmathteacher.github.io/Class-Discussion/",
+    "source": "GitHub Pages run 46907400852"
+  },
+  "dependencies": [
+    {
+      "app": "BB Education",
+      "status": "implemented",
+      "kind": "ポータルからのリンク（2026-12-09 確認）"
+    },
+    {
+      "app": "School Nexus",
+      "status": "planned",
+      "kind": "議事録・活動タスクの連携（構想）"
+    }
+  ],
+  "resources": {
+    "firebaseProject": null,
+    "notes": "容量・読み書き回数は Dev Core の Resource Monitor で管理。未取得の値は null"
+  },
+  "handover": "HANDOVER.md"
+}
